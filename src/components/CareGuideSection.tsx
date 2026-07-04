@@ -1,17 +1,16 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import type { Season } from "../models/Season";
 import SeasonCard from "./SeasonCard";
+import decoration from "../assets/plant2.png";
 import { motion } from "framer-motion";
 
 type CareGuideSectionProps = {
   seasons: Season[];
-  decoration?: ReactNode;
   className?: string;
 } & HTMLAttributes<HTMLElement>;
 
 export default function CareGuideSection({
   seasons,
-  decoration,
   className = "",
   ...props
 }: CareGuideSectionProps) {
@@ -47,11 +46,15 @@ export default function CareGuideSection({
       `}
       {...props}>
       {/* Decoration */}
-      {decoration && (
-        <div className="absolute top-0 right-0 h-full">
-          {decoration}
+      
+        <div className="z-10 absolute top-0 right-0 h-full">
+          <img
+          src={decoration}
+          alt=""
+          aria-hidden
+          className="pointer-events-none w-[150px]"
+        />
         </div>
-      )}
 
       <div className="relative z-10">
         <h2 className="font-tomorrow text-[32px] font-bold text-on-surface">
